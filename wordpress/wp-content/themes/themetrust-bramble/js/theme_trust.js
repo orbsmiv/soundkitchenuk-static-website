@@ -333,12 +333,13 @@ function initSinglePageNav(){
 	   if (item.length) { return item; }
 	});
 	
-	$j('.main-nav a[href^="#"], #slide-mobile-menu a[href^="#"]').click(function(e) {
+	$j('.main-nav a[href*="#"], #slide-mobile-menu a[href*="#"]').click(function(e) {
+		var target = this.hash.replace(/^.*#/, '');
+		var targetElement = $j('div[data-row-id="'+target+'"]');
+		if (!targetElement.length) { return; } // target not on this page, let the browser navigate normally
 		// Shut the slide panel if it is open
 		slideMenu.css('transform', 'translateX(' + slideMenuWidth + 'px)');
 	    e.preventDefault();
-		var target = this.hash.replace(/^.*#/, '');
-		var targetElement = $j('div[data-row-id="'+target+'"]');
 	   $j(window).scrollTo(targetElement, {duration:500, interrupt:false, offset: -(scrollOffest-15) });
 	 });	
 }
@@ -365,7 +366,7 @@ function singlePageNavScroll(){
 	    // Set/remove active class
 	    menuItems
 	      .parent().removeClass("active")
-	      .end().filter("[href=#"+id+"]").parent().addClass("active");
+	      .end().filter('[href$="#'+id+'"]').parent().addClass("active");
 	}
 }
 
